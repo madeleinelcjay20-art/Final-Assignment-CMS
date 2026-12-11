@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Selected projects from Maddie's portfolio.">
+    <meta name="theme-color" content="#FCF0FF">
+    <title>Maddie's Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/portfolio.css">
+  </head>
+  <body>
+    <header class="portfolio-nav">
+      <a class="portfolio-brand" href="./">Maddie's Portfolio</a>
+      <nav class="portfolio-nav-actions" aria-label="Portfolio navigation">
+        <label class="category-select">
+          <span class="sr-only">Filter projects by category</span>
+          <select id="categoryFilter">
+            <option value="" selected disabled>Choose category</option>
+            <option value="all">All projects</option>
+          </select>
+        </label>
+        <a class="login-link" href="login.html">Sign in</a>
+      </nav>
+    </header>
+
+    <main class="portfolio-main">
+      <section class="portfolio-heading" aria-labelledby="categoryTitle">
+        <h1 id="categoryTitle">Welcome!</h1>
+        <h2 id="categoryDescription">Feel free to take a look around. I’ve included both digital designs and paintings in this portfolio. If you’d like to browse my work by category, feel free to use the drop down menu above.</h2>
+      </section>
+
+      <p id="portfolioStatus" class="portfolio-status" role="status" aria-live="polite" hidden></p>
+
+      <section aria-labelledby="categoryTitle">
+        <div id="portfolioGrid" class="portfolio-grid"></div>
+        <div id="portfolioEmpty" class="portfolio-empty" hidden>
+          <h2 id="emptyTitle">No projects yet</h2>
+          <p id="emptyDescription">Projects will appear here when they are published.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="portfolio-footer">
+      <span>© <span id="currentYear"></span> Maddie's Portfolio</span>
+      <a class="portfolio-contact" href="mailto:contact@maddiedesigns.ca">
+        <svg aria-hidden="true" viewBox="0 0 20 16">
+          <rect x="1" y="1" width="18" height="14" rx="2"></rect>
+          <path d="m2 3 8 6 8-6"></path>
+        </svg>
+        <span>contact@maddiedesigns.ca</span>
+      </a>
+    </footer>
+
+    <dialog id="imageViewerDialog" class="image-viewer-dialog" aria-labelledby="imageViewerTitle">
+      <div class="image-viewer-content">
+        <h2 id="imageViewerTitle" class="sr-only">Full-size project image</h2>
+        <button id="closeImageViewer" class="image-viewer-close" type="button" aria-label="Close image viewer">×</button>
+        <img id="fullSizeImage" alt="">
+      </div>
+    </dialog>
+
+    <script type="module" src="js/portfolio.js"></script>
+  </body>
+</html>

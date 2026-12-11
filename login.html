@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to manage Maddie's portfolio.">
+    <meta name="theme-color" content="#f7f6fa">
+    <title>Maddie's Portfolio | Sign in</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section id="loginView" class="login-layout" aria-labelledby="loginTitle">
+        <div class="login-box">
+          <a class="wordmark" href="./">Maddie's Portfolio</a>
+          <h1 id="loginTitle">Sign in</h1>
+          <p class="muted">Sign in to manage your portfolio.</p>
+          <form id="loginForm" class="form-stack">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="button button-dark button-wide" type="submit">Sign in</button>
+          </form>
+          <p id="setupNotice" class="setup-notice" hidden></p>
+          <p class="login-footnote">Private admin access</p>
+        </div>
+      </section>
+
+      <section id="appView" class="app-view" hidden>
+        <header class="topbar">
+          <a class="wordmark" href="./">Maddie's Portfolio</a>
+          <div class="topbar-right">
+            <label class="category-nav">
+              <span class="sr-only">Choose a portfolio category</span>
+              <select id="categoryFilter">
+                <option value="" selected disabled>Choose category</option>
+                <option value="all">All projects</option>
+              </select>
+            </label>
+            <button id="signOutButton" class="button button-quiet" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <div class="dashboard">
+          <div class="page-heading">
+            <div>
+              <h1 id="pageTitle"><span id="pageTitleText">All projects</span><span id="projectCount" class="count-badge">0</span></h1>
+              <p id="pageDescription" class="muted">All projects in your portfolio.</p>
+            </div>
+            <button id="newProjectButton" class="button button-dark" type="button"><span aria-hidden="true">＋</span> New project</button>
+          </div>
+
+          <div id="statusMessage" class="status-message" role="status" aria-live="polite" hidden></div>
+
+          <div class="workspace-grid">
+            <aside class="categories-panel panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Categories <span id="categoryCount" class="count-badge">0</span></h2>
+                </div>
+              </div>
+              <p class="panel-description">Use categories to group your projects.</p>
+              <ul id="categoryList" class="category-list"></ul>
+              <div id="emptyCategories" class="empty-categories" hidden>
+                <p>No categories yet.</p>
+                <button id="addStarterCategories" class="text-button" type="button">Add Digital Design &amp; Paintings</button>
+              </div>
+              <form id="categoryForm" class="category-form">
+                <input id="categoryId" name="categoryId" type="hidden">
+                <label class="sr-only" for="categoryName">Category name</label>
+                <input id="categoryName" name="categoryName" type="text" maxlength="40" placeholder="e.g. Digital Design" required>
+                <div class="category-form-actions">
+                  <button id="categorySubmit" class="button button-outline button-small" type="submit">Add category</button>
+                  <button id="cancelCategoryEdit" class="text-button" type="button" hidden>Cancel</button>
+                </div>
+              </form>
+            </aside>
+
+            <section class="projects-panel" aria-labelledby="pageTitle">
+              <div id="projectList" class="project-grid"></div>
+              <div id="emptyProjects" class="empty-projects" hidden>
+                <div class="empty-icon" aria-hidden="true">✳</div>
+                <h3 id="emptyProjectsTitle">No projects yet</h3>
+                <p id="emptyProjectsDescription">Add a project with an image, date, and category to get started.</p>
+                <button class="button button-dark" type="button" data-open-project-form>Add project</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="projectDialog" class="project-dialog" aria-labelledby="projectDialogTitle">
+      <form id="projectForm" class="project-form">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="projectDialogTitle">New project</h2>
+          </div>
+          <button id="closeProjectDialog" class="icon-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <input id="projectId" name="projectId" type="hidden">
+        <label for="projectName">Project name</label>
+        <input id="projectName" name="name" type="text" maxlength="100" placeholder="e.g. Alpine Co. Brand Identity" required>
+        <div class="form-row">
+          <div>
+            <label for="projectDate">Date</label>
+            <input id="projectDate" name="date" type="date" required>
+          </div>
+          <div>
+            <label for="projectCategory">Category</label>
+            <select id="projectCategory" name="categoryId" required>
+              <option value="">Choose a category</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="projectImage">Project image <span class="optional-label">Optional when editing</span></label>
+          <input id="projectImage" name="image" type="file" accept="image/*">
+          <p class="field-help">Choose an image up to 10 MB. Uploading a new image replaces the current one.</p>
+        </div>
+        <div id="imagePreview" class="image-preview" hidden></div>
+        <div class="dialog-actions">
+          <button id="cancelProjectDialog" class="button button-quiet" type="button">Cancel</button>
+          <button id="saveProjectButton" class="button button-dark" type="submit">Save project</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="imageViewerDialog" class="image-viewer-dialog" aria-labelledby="imageViewerTitle">
+      <div class="image-viewer-content">
+        <h2 id="imageViewerTitle" class="sr-only">Full-size project image</h2>
+        <button id="closeImageViewer" class="icon-button image-viewer-close" type="button" aria-label="Close image viewer">×</button>
+        <img id="fullSizeImage" alt="">
+      </div>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
